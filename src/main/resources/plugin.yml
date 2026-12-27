@@ -1,0 +1,27 @@
+name: PiSocialCredit
+version: ${project.version}
+main: pi6.f1xal.ru.PiSocialCredit
+api-version: '26.2'
+author: f1xal
+description: Social credit plugin
+depend:
+  - PiLib
+softdepend:
+  - PlaceholderAPI
+commands:
+  pisc:
+    description: Social credit command
+    usage: /pisc
+    aliases:
+      - psc
+      - pisocialcredit
+      - PiSC
+permissions:
+  pisc.use:
+    default: true
+  pisc.check:
+    default: true
+  pisc.score:
+    default: true
+  pisc.admin:
+    default: op

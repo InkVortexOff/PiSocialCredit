@@ -1,0 +1,65 @@
+settings:
+  # Как часто обновлять эффекты и имя в табе (секунды, минимум 1).
+  effect-update-seconds: 5
+tab-list:
+  enabled: true
+  format: "&7{player} &8[&6{credit}&8]"
+  suffix: "&8[&6{credit}&8]"
+# Эффект выдаётся, пока кредит игрока >= threshold.
+# type: ключ реестра (haste, mining_fatigue, luck) или старое имя (FAST_DIGGING, SLOW, INCREASE_DAMAGE).
+# enabled/threshold/amplifier проверяются при загрузке: ошибки в конфиге
+# пишутся в консоль и не роняют плагин.
+effects:
+  - enabled: true
+    threshold: 100
+    type: LUCK
+    amplifier: 0
+  - enabled: true
+    threshold: 200
+    type: HASTE
+    amplifier: 0
+
+# Правила наград за события. Каждое правило:
+#   event:  одно из playtime, join, death, kill, mining, crafting
+#   reward: сколько кредита начислить (может быть отрицательным)
+#   cooldown-seconds: (необязательно) мин. время между начислениями
+#   message: текст игроку (поддерживает &-коды и {credit}); пусто — не слать
+rewards:
+  - event: join
+    reward: 1
+    message: "&a+1 кредит за вход на сервер!"
+  - event: playtime
+    reward: 1
+    cooldown-seconds: 600
+    message: "&a+1 кредит за 10 минут игры!"
+
+# Анти-мультиаккаунт: если с одного IP заходит несколько аккаунтов,
+# можно начислить штраф новому аккаунту и уведомить админов.
+anti-alt:
+  enabled: false
+  # Максимум аккаунтов с одного IP, при превышении — penalty новому
+  max-accounts-per-ip: 2
+  # Штраф новому аккаунту (отрицательное число)
+  penalty: -5
+  # Право на уведомление об анти-альте (админам)
+  notify-permission: "pisc.antialt"
+  notify-message: "&c[PiSC] Обнаружен мультиаккаунт: &e{name}&c с IP &e{ip}&c (всего аккаунтов: {count})"
+
+messages:
+  prefix: "&8[&6PiSC&8] &r"
+  no-permission: "&cУ вас нет прав."
+  usage-root: "&cИспользование: /pisc <add|remove|score|reload|ник>"
+  usage-add: "&cИспользование: /pisc add <ник> <количество>"
+  usage-remove: "&cИспользование: /pisc remove <ник> <количество>"
+  unknown-player: "&cИгрок не найден."
+  invalid-number: "&cУкажите корректное число."
+  added: "&aДобавлено &e{amount} &aкредита игроку &e{target}&a. Теперь: &e{credit}"
+  removed: "&cУбрано &e{amount} &cкредита у игрока &e{target}&c. Теперь: &e{credit}"
+  reloaded: "&aКонфиг перезагружен, эффекты и таб обновлены."
+  credit-self: "&7Ваш социальный кредит: &e{credit}"
+  credit-other: "&7Социальный кредит &e{target}&7: &e{credit}"
+  score-header: "&6Топ 10 социального кредита"
+  score-positive: "&aПоложительный:"
+  score-negative: "&cОтрицательный:"
+  score-entry: "&e{place}&7. &f{player} &8- &6{credit}"
+  score-empty: "&7Нет игроков."
